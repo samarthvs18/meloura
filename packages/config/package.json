@@ -1,0 +1,8 @@
+{
+  "name": "@meloura/config",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.json": "./base.json"
+  }
+}

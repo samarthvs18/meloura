@@ -1,0 +1,99 @@
+@import '@fontsource-variable/cormorant-garamond/index.css';
+@import '@fontsource-variable/manrope/index.css';
+:root {
+  --cacao: #352219;
+  --chocolate: #56382b;
+  --roast: #89634b;
+  --gold: #b69a70;
+  --parchment: #e8decb;
+  --ivory: #faf6ed;
+  --canvas: var(--ivory);
+  --ink: var(--cacao);
+  --muted: var(--chocolate);
+  --surface: var(--parchment);
+  --rule: #cabba4;
+  --outline: var(--roast);
+  --focus: var(--cacao);
+  --action: var(--cacao);
+  --inverse: var(--ivory);
+  --color-text: var(--ink);
+  --color-background: var(--canvas);
+  --editorial: 'Cormorant Garamond Variable', Georgia, serif;
+  --ui: 'Manrope Variable', system-ui, sans-serif;
+  --display: clamp(2.75rem, 6vw, 5.5rem);
+  --heading: clamp(2rem, 4vw, 3.25rem);
+  --card-title: clamp(1.5rem, 2.4vw, 2rem);
+  --body: 1rem;
+  --label: 0.875rem;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --s16: 64px;
+  --s24: 96px;
+  --s32: 128px;
+  --tablet: 640px;
+  --desktop: 1024px;
+  --container: 1320px;
+  --gutter: 16px;
+  --gap: 12px;
+  --columns: 4;
+  --border: 1px solid var(--rule);
+  --radius: 4px;
+  --panel-radius: 8px;
+  --shadow: 0 8px 24px #35221920;
+  --layer-nav: 2;
+  --layer-overlay: 10;
+  --layer-toast: 20;
+  --feedback: 160ms;
+  --reveal: 240ms;
+  --exit: 180ms;
+  --entry: 900ms;
+  --stagger: 60ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-theme='admin'] {
+  --canvas: #f7f5f0;
+  --surface: #ede9e1;
+  --muted: #584c43;
+  --action: var(--chocolate);
+  --rule: #cbc4b9;
+  --gap: 12px;
+  --editorial: var(--ui);
+}
+@media (min-width: 640px) {
+  :root {
+    --gutter: 32px;
+    --columns: 8;
+    --gap: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: clamp(48px, 5vw, 64px);
+    --columns: 12;
+    --gap: 28px;
+  }
+}
+:where(button, input, select, textarea) {
+  font: inherit;
+}
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --feedback: 0ms;
+    --reveal: 0ms;
+    --exit: 0ms;
+    --entry: 0ms;
+    --stagger: 0ms;
+  }
+}

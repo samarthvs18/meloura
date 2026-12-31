@@ -1,0 +1,200 @@
+# 196 discovered surfaces
+
+Static route literals, form modules and local public database objects. These are distinct inventory entries, not a count of independent business capabilities. Overloads collapse by name. Computed routes and components require manual review. Admin navigation includes prototypes. Database objects exist locally. The Worker has a local handler only.
+
+- API `DELETE /v1/admin/collections/:id/products/:productId`
+- API `GET /v1/admin/catalogue-revision`
+- API `GET /v1/admin/collections`
+- API `GET /v1/admin/collections/:id`
+- API `GET /v1/admin/collections/:id/products`
+- API `GET /v1/admin/inventory/catalogue`
+- API `GET /v1/admin/inventory/pools/:id`
+- API `GET /v1/admin/inventory/pools/:id/counts`
+- API `GET /v1/admin/inventory/pools/:id/export`
+- API `GET /v1/admin/inventory/pools/:id/integrity`
+- API `GET /v1/admin/inventory/pools/:id/movements`
+- API `GET /v1/admin/inventory/pools/:id/movements/:movementId`
+- API `GET /v1/admin/inventory/pools/:id/reservations`
+- API `GET /v1/admin/inventory/pools/:id/summary`
+- API `GET /v1/admin/inventory/reservations/:id`
+- API `GET /v1/admin/orders/`
+- API `GET /v1/admin/orders/:id`
+- API `GET /v1/admin/orders/summary`
+- API `GET /v1/admin/product-summaries`
+- API `GET /v1/admin/product-summary`
+- API `GET /v1/admin/products`
+- API `GET /v1/admin/products/:id`
+- API `GET /v1/admin/products/:id/variants`
+- API `GET /v1/admin/reservation-processor/`
+- API `GET /v1/cart/`
+- API `GET /v1/cart/checkout`
+- API `GET /v1/cart/order`
+- API `GET /v1/cart/order/:id`
+- API `GET /v1/catalogue/categories`
+- API `GET /v1/catalogue/collections`
+- API `GET /v1/catalogue/collections/:slug`
+- API `GET /v1/catalogue/collections/:slug/products`
+- API `GET /v1/catalogue/featured`
+- API `GET /v1/catalogue/filters`
+- API `GET /v1/catalogue/products`
+- API `GET /v1/catalogue/products/:slug`
+- API `GET /v1/catalogue/revision`
+- API `GET /v1/health`
+- API `GET /v1/local-readiness`
+- API `GET /v1/media/manage/preview/:id`
+- API `GET /v1/media/manage/products`
+- API `GET /v1/media/manage/products/:id`
+- API `GET /v1/media/manage/products/:id/report`
+- API `GET /v1/media/public/:id`
+- API `GET /v1/staff/directory`
+- API `GET /v1/staff/session`
+- API `PATCH /v1/staff/members/:id`
+- API `POST /lifecycle/bulk`
+- API `POST /v1/admin/inventory/pools/:id`
+- API `POST /v1/admin/inventory/pools/:id/operations`
+- API `POST /v1/admin/orders/:id/cancel`
+- API `POST /v1/cart/checkout`
+- API `POST /v1/cart/commands`
+- API `POST /v1/cart/order`
+- API `POST /v1/cart/validate`
+- API `POST /v1/catalogue/bag-stock`
+- API `POST /v1/catalogue/product-references`
+- API `POST /v1/media/manage/products/:id/actions`
+- API `POST /v1/media/manage/products/:id/upload`
+- API `POST /v1/staff/accept`
+- API `POST /v1/staff/invitations`
+- API `POST /v1/staff/invitations/:id/:action`
+- API `PUT /v1/admin/collections/:id/products/:productId`
+- Admin navigation `/`
+- Admin navigation `/analytics`
+- Admin navigation `/audit-logs`
+- Admin navigation `/categories`
+- Admin navigation `/collections`
+- Admin navigation `/content`
+- Admin navigation `/customers`
+- Admin navigation `/dashboard`
+- Admin navigation `/delivery`
+- Admin navigation `/discounts`
+- Admin navigation `/inventory`
+- Admin navigation `/login`
+- Admin navigation `/media`
+- Admin navigation `/orders`
+- Admin navigation `/orders/:id`
+- Admin navigation `/products`
+- Admin navigation `/products/:id/edit`
+- Admin navigation `/products/new`
+- Admin navigation `/runtime`
+- Admin navigation `/settings`
+- Admin navigation `/staff`
+- Form module `apps/admin/src/auth.tsx`
+- Form module `apps/admin/src/collection-cover.tsx`
+- Form module `apps/admin/src/inventory-catalogue.tsx`
+- Form module `apps/admin/src/inventory-operations.tsx`
+- Form module `apps/admin/src/inventory-reservations.tsx`
+- Form module `apps/admin/src/lifecycle.tsx`
+- Form module `apps/admin/src/live-orders.tsx`
+- Form module `apps/admin/src/merchandising.tsx`
+- Form module `apps/admin/src/products.tsx`
+- Form module `apps/admin/src/storage-media.tsx`
+- Form module `apps/admin/src/variants.tsx`
+- Form module `apps/storefront/src/commerce/live-checkout.tsx`
+- Next `(browse)/cart/page.tsx`
+- Next `(browse)/checkout/page.tsx`
+- Next `(browse)/checkout/success/page.tsx`
+- Next `(browse)/collections/[slug]/page.tsx`
+- Next `(browse)/collections/page.tsx`
+- Next `(browse)/orders/page.tsx`
+- Next `(browse)/products/[slug]/page.tsx`
+- Next `(browse)/shop/page.tsx`
+- Next `api/bag-catalogue/route.ts`
+- Next `api/cart/route.ts`
+- Next `api/catalogue-revision/route.ts`
+- Next `api/checkout/route.ts`
+- Next `api/order/route.ts`
+- Next `design-system/page.tsx`
+- Next `page.tsx`
+- Next `products/phase-0/page.tsx`
+- Next `robots.ts`
+- Next `sitemap.ts`
+- Worker `scheduled reservation processing`
+- function `catalogue_add_members`
+- function `catalogue_available_ids`
+- function `catalogue_collection_display_ids`
+- function `catalogue_command`
+- function `catalogue_is_available`
+- function `catalogue_lifecycle_command`
+- function `catalogue_lifecycle_counts`
+- function `catalogue_pack_sizes`
+- function `catalogue_public_availability`
+- function `catalogue_public_revision`
+- function `catalogue_readiness`
+- function `catalogue_shared_stock_shortage`
+- function `catalogue_staff_revision`
+- function `catalogue_variant_command`
+- function `catalogue_variant_state`
+- function `check_shared_terminal_allocations`
+- function `collection_cover_command`
+- function `guard_legacy_stock_with_loose_pool`
+- function `guard_loose_fulfilment_model`
+- function `guard_loose_pool_open`
+- function `guest_cart_command`
+- function `guest_cart_view`
+- function `guest_checkout_command`
+- function `guest_local_order`
+- function `inventory_integrity`
+- function `inventory_operational_command`
+- function `inventory_period_summary`
+- function `inventory_pool_command`
+- function `local_order_cancel`
+- function `local_order_view`
+- function `mark_catalogue_change`
+- function `process_reservation_expiry`
+- function `product_media_command`
+- function `protect_local_order_snapshot`
+- function `protect_variant_identity`
+- function `reservation_processor_backlog`
+- function `shared_stock_reservation_create`
+- function `shared_stock_reservation_transition`
+- function `staff_accept_invitation`
+- function `staff_change`
+- function `staff_has_permission`
+- policy `addresses.addresses_own_delete`
+- policy `addresses.addresses_own_insert`
+- policy `addresses.addresses_own_read`
+- policy `addresses.addresses_own_update`
+- policy `banners.banners_visible`
+- policy `cart_items.cart_items_own_read`
+- policy `carts.carts_own_read`
+- policy `categories.categories_published`
+- policy `category_products.category_links_published`
+- policy `collection_cover_assets.visible_collection_cover`
+- policy `collection_products.collection_links_published`
+- policy `collections.collections_published`
+- policy `order_items.order_items_own_read`
+- policy `order_status_history.order_history_own_read`
+- policy `orders.orders_own_read`
+- policy `product_images.images_published`
+- policy `product_variants.variants_published`
+- policy `products.products_published`
+- policy `profiles.profiles_own_edit`
+- policy `profiles.profiles_own_read`
+- trigger `categories.catalogue_mark_categories`
+- trigger `category_products.catalogue_mark_category_links`
+- trigger `collection_cover_assets.catalogue_mark_covers`
+- trigger `collection_products.catalogue_mark_collection_links`
+- trigger `collections.catalogue_mark_collections`
+- trigger `inventory.catalogue_mark_inventory`
+- trigger `inventory.guard_legacy_balance_with_loose_pool`
+- trigger `inventory_pools.catalogue_mark_loose_stock`
+- trigger `inventory_pools.guard_loose_pool_open`
+- trigger `media_assets.catalogue_mark_assets`
+- trigger `order_items.protect_local_order_line`
+- trigger `orders.protect_local_order`
+- trigger `product_images.catalogue_mark_photographs`
+- trigger `product_variants.catalogue_mark_packs`
+- trigger `product_variants.guard_loose_fulfilment_model`
+- trigger `product_variants.protect_variant_identity`
+- trigger `production_capacity.catalogue_mark_capacity`
+- trigger `production_capacity.guard_legacy_capacity_with_loose_pool`
+- trigger `products.catalogue_mark_products`
+- trigger `stock_reservations.check_shared_terminal_allocations`

@@ -1,0 +1,3 @@
+# Future payment integration
+
+Trusted local evidence is a fixture boundary for exercising the commitment primitive. Future Razorpay integration must independently verify merchant environment, event identity, provider order, captured amount and currency. A browser callback cannot authorize deduction. Use durable provider event receipts and a single business-level inventory commit. Pending or uncertain payment blocks expiry through a reconciliation flag. Late capture after expiry or release needs a reviewed reallocation or refund decision and must never quietly recreate a hold. No order or payment integration was added here.

@@ -1,0 +1,7 @@
+# Database security baseline
+
+All 37 application tables are in the existing public Data API schema. Every creating migration enables RLS and revokes all PUBLIC, anon and authenticated table grants before commit. No policies, exposed views or privileged RPCs are added. service_role has explicit DML grants and is backend-only. Financial and operational rows are restricted, and even catalogue reads remain denied until approved policies or endpoints exist.
+
+Store only webhook identifiers, payload hashes and retry metadata here. If M5/M6 requires replay payloads, review minimal redaction and retention before adding storage. Outbox templates and recipients and order contact/address snapshots hold personal data once used; validate payload shape and restrict access and retention. CMS structured JSON permits typed section data by convention until M3 validators enforce strict per-section schemas. Hero payload uses headline, tagline, media reference and CTA; featured sections use ordered IDs; editorial uses text and image references; footer/social use approved text and links. Generic settings must use allowlisted keys and contain no secrets. Never render arbitrary HTML or script.
+
+Audit rows contain non-sensitive change metadata, actor, entity, time and request identifier. Backend append-only privileges and redaction controls are future enforcement. Current service_role access does not make the log immutable. Tables are not seeded with operational data.

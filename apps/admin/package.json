@@ -1,0 +1,25 @@
+{
+  "name": "@meloura/admin",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite --port 5173 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "@meloura/design-tokens": "workspace:*",
+    "@meloura/api-client": "workspace:*",
+    "@meloura/contracts": "workspace:*",
+    "@meloura/database": "workspace:*"
+  },
+  "devDependencies": {
+    "@meloura/config": "workspace:*",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "vite": "^8",
+    "@vitejs/plugin-react": "^6"
+  }
+}

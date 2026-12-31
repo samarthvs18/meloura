@@ -1,0 +1,3 @@
+# Checkout order integration boundary
+
+M4.7 will need a single transaction asserting trusted checkout ownership, expected checkout and cart versions, complete approved monetary treatment, valid quote and an eligible active reservation. It must persist order identity, contact and address snapshots, immutable commercial lines, quote, policies and idempotency evidence under the appropriate stock lifecycle policy. M4.6 exposes a hold and commercial snapshot without an order or converted cart. Simulated delivery and missing tax policy make the current checkout ineligible for commercial order creation.

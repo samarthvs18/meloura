@@ -1,0 +1,19 @@
+{
+  "name": "@meloura/contracts",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./catalogue": "./src/catalogue.ts",
+    "./development-catalogue": "./src/development-catalogue.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@meloura/config": "workspace:*"
+  }
+}

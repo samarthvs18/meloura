@@ -1,0 +1,3 @@
+# Checkout reservation integration
+
+The checkout function acquires the same advisory lock as cart, catalogue and inventory commands. It calls the M4.4 reservation function and associates the returned hold in the same database transaction. Any exception rolls back both changes. M4.4 aggregates physical pieces, creates immutable commercial and allocation rows and adjusts held pieces. Confirmation never downgrades to a browser reservation. Cancellation and on-demand expiry call the standard release and expire transitions. Full scheduled reconciliation belongs to M4.8. Public and staff availability observers read the shared stock and revision data after commit.

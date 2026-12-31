@@ -1,0 +1,3 @@
+# Checkout API contracts
+
+The storefront calls `GET /api/checkout` for recovery and `POST /api/checkout` for typed commands. The Worker mirrors those operations at `/v1/cart/checkout` on the local guest cart router. Commands include start, contact, address, quotes, select, reconcile, confirm and cancel. Every mutation carries an operation ID. Mutations after creation also carry the expected checkout ID and version. Confirmation requires explicit acknowledgement of the test hold. The Worker rejects unknown fields and emits a request ID with sanitized error codes. The checkout response is private no-store. A null response means no eligible checkout in the scope.

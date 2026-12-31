@@ -1,0 +1,740 @@
+[
+  {
+    "source": "tests/integration/admin.test.ts",
+    "case": "preserves all menu prices and accepts arbitrary independent pack sizes",
+    "status": "passed",
+    "ms": 3
+  },
+  {
+    "source": "tests/integration/admin.test.ts",
+    "case": "guards shipment transitions and stock adjustments",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/catalogue.test.ts",
+    "case": "preserves menu values for Ivory Pistachio",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/catalogue.test.ts",
+    "case": "preserves menu values for Hazel Amour",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/catalogue.test.ts",
+    "case": "preserves menu values for Midnight Biscoff",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/catalogue.test.ts",
+    "case": "preserves menu values for The Rum Affair",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/catalogue.test.ts",
+    "case": "uses selected pack price times pack quantity",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/catalogue.test.ts",
+    "case": "keeps pending and unavailable prices out of totals and starting price",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "totals the exact menu example in paise",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "reconciles version, quantity, price and unavailable catalogue records",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "validates synthetic contact and address",
+    "status": "passed",
+    "ms": 3
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "exercises synthetic quote outcomes",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "simulates payment Failure",
+    "status": "passed",
+    "ms": 451
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "simulates payment Cancelled",
+    "status": "passed",
+    "ms": 452
+  },
+  {
+    "source": "tests/integration/commerce.test.ts",
+    "case": "simulates payment Success",
+    "status": "passed",
+    "ms": 451
+  },
+  {
+    "source": "tests/integration/discovery.test.ts",
+    "case": "menu discovery combines name, collection, exact pack and inclusive price range",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/discovery.test.ts",
+    "case": "menu discovery uses starting price without a pack and selected prices for sorting",
+    "status": "passed",
+    "ms": 12
+  },
+  {
+    "source": "tests/integration/discovery.test.ts",
+    "case": "menu discovery accepts additional sizes and respects publication",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/discovery.test.ts",
+    "case": "menu discovery sorts missing prices last and excludes them from bounded ranges",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/environment.test.ts",
+    "case": "allows database-free mocks and rejects hosted dev database and external providers",
+    "status": "passed",
+    "ms": 3
+  },
+  {
+    "source": "tests/integration/environment.test.ts",
+    "case": "rejects a privileged browser key and redacts the offending value",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/health.test.ts",
+    "case": "serves the shared health contract",
+    "status": "passed",
+    "ms": 27
+  },
+  {
+    "source": "tests/integration/health.test.ts",
+    "case": "handles origin http://localhost:5173",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/health.test.ts",
+    "case": "handles origin http://outside.test",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/health.test.ts",
+    "case": "answers a permitted browser preflight",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/health.test.ts",
+    "case": "rejects an incompatible health response",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/live-storefront.test.ts",
+    "case": "normalizes storefront URL filters to exact integer paise and bounded offsets",
+    "status": "passed",
+    "ms": 3
+  },
+  {
+    "source": "tests/integration/live-storefront.test.ts",
+    "case": "retains stable variant references after rename and calculates the pack subtotal from current paise",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/live-storefront.test.ts",
+    "case": "rejects mismatched, withdrawn or unavailable product references before checkout",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/live-storefront.test.ts",
+    "case": "accepts only positive whole pixel dimensions for approved media",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/product.test.ts",
+    "case": "chooses an eligible default, supports additional packs and validates quantities",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/product.test.ts",
+    "case": "merges repeat variants and preserves distinct packs",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/product.test.ts",
+    "case": "hides unpublished products and prefers same-collection siblings",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/product.test.ts",
+    "case": "preserves image record order and chooses primary or first",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "rejects unknown mutation fields and preserves omission, null and paise",
+    "status": "passed",
+    "ms": 6
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "maps 23505 to unique without leaking details",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "maps 23503 to foreign_key without leaking details",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "maps 23514 to check without leaking details",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "maps 42501 to forbidden without leaking details",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "maps 40001 to conflict without leaking details",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/repositories.test.ts",
+    "case": "injects a request token, parses the response and drops untrusted errors",
+    "status": "passed",
+    "ms": 22
+  },
+  {
+    "source": "tests/integration/staff-environment.test.ts",
+    "case": "staff and media environment boundary requires an exact staging API origin and separately approved recipient",
+    "status": "passed",
+    "ms": 2
+  },
+  {
+    "source": "tests/integration/staff-environment.test.ts",
+    "case": "staff and media environment boundary rejects incomplete staging, local fallback and production",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/staff-environment.test.ts",
+    "case": "staff and media environment boundary preserves local synthetic invitations and disallows hosted fallback",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/staff-environment.test.ts",
+    "case": "mounts guarded staging routes only on the configured origin",
+    "status": "passed",
+    "ms": 25
+  },
+  {
+    "source": "tests/integration/staff-environment.test.ts",
+    "case": "isolates the local staging runtime from local development and prevents invitations",
+    "status": "passed",
+    "ms": 0
+  },
+  {
+    "source": "tests/integration/supabase-foundation.test.ts",
+    "case": "requires configuration and forks stateless authorization by request",
+    "status": "passed",
+    "ms": 27
+  },
+  {
+    "source": "tests/integration/supabase-foundation.test.ts",
+    "case": "denies external readiness and handles credential-free preflight",
+    "status": "passed",
+    "ms": 5
+  },
+  {
+    "source": "tests/integration/variant-money.test.ts",
+    "case": "parses and renders exact INR minor units",
+    "status": "passed",
+    "ms": 3
+  },
+  {
+    "source": "tests/integration/variant-money.test.ts",
+    "case": "counts pack quantities and chocolates independently of pack prices",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/integration/variant-money.test.ts",
+    "case": "rejects combined prices above the supported integer range",
+    "status": "passed",
+    "ms": 1
+  },
+  {
+    "source": "tests/local/api-boundary.test.ts",
+    "case": "enforces allowed browser origins and rejects requests without staff authorization",
+    "status": "passed",
+    "ms": 567
+  },
+  {
+    "source": "tests/local/api-boundary.test.ts",
+    "case": "fails closed on local dependency unavailability and invalid environment configuration",
+    "status": "passed",
+    "ms": 524
+  },
+  {
+    "source": "tests/local/catalogue-api.test.ts",
+    "case": "serves the real catalogue and executes audited, versioned staff commands",
+    "status": "passed",
+    "ms": 3562
+  },
+  {
+    "source": "tests/local/catalogue-api.test.ts",
+    "case": "reads all exact initial prices through authorized catalogue HTTP",
+    "status": "passed",
+    "ms": 886
+  },
+  {
+    "source": "tests/local/catalogue-concurrency.test.ts",
+    "case": "keeps the winning price and membership when two staff save against the same version",
+    "status": "passed",
+    "ms": 1738
+  },
+  {
+    "source": "tests/local/catalogue-repository.test.ts",
+    "case": "supports database-driven catalogue mutations and deny-by-default reads",
+    "status": "passed",
+    "ms": 734
+  },
+  {
+    "source": "tests/local/catalogue-sync.test.ts",
+    "case": "publishes opaque committed revisions and protects the staff signal",
+    "status": "passed",
+    "ms": 951
+  },
+  {
+    "source": "tests/local/confirmed-catalogue.test.ts",
+    "case": "reads the fresh confirmed baseline through typed repositories and enforces public visibility",
+    "status": "passed",
+    "ms": 637
+  },
+  {
+    "source": "tests/local/inventory-catalogue.test.ts",
+    "case": "lets MFA-verified fulfilment staff review unconfigured catalogue stock",
+    "status": "passed",
+    "ms": 3999
+  },
+  {
+    "source": "tests/local/inventory-catalogue.test.ts",
+    "case": "records an explicit zero, atomically adjusts shared stock and rejects stale writes",
+    "status": "passed",
+    "ms": 4586
+  },
+  {
+    "source": "tests/local/lifecycle.test.ts",
+    "case": "enforces lifecycle permissions, versioned transitions and collection independence",
+    "status": "passed",
+    "ms": 2881
+  },
+  {
+    "source": "tests/local/media.test.ts",
+    "case": "stores validated images privately and manages published product galleries",
+    "status": "passed",
+    "ms": 3621
+  },
+  {
+    "source": "tests/local/merchandising.test.ts",
+    "case": "enforces live merchandising permissions, revisions and membership integrity",
+    "status": "passed",
+    "ms": 2827
+  },
+  {
+    "source": "tests/local/security.test.ts",
+    "case": "uses actual local authenticated customer JWTs and denies staff actions",
+    "status": "passed",
+    "ms": 1178
+  },
+  {
+    "source": "tests/local/shared-reservations.test.ts",
+    "case": "allocates shared stock atomically across real database sessions and preserves lifecycle evidence",
+    "status": "passed",
+    "ms": 6244
+  },
+  {
+    "source": "tests/local/staff-auth.test.ts",
+    "case": "verifies real AAL, invite mail, activation, role changes and immediate revocation",
+    "status": "passed",
+    "ms": 3574
+  },
+  {
+    "source": "tests/local/staff-auth.test.ts",
+    "case": "resets a password through captured mail and preserves the MFA gate",
+    "status": "passed",
+    "ms": 1883
+  },
+  {
+    "source": "tests/local/supabase.test.ts",
+    "case": "queries PostgreSQL without writes",
+    "status": "passed",
+    "ms": 52
+  },
+  {
+    "source": "tests/local/supabase.test.ts",
+    "case": "authorizes local REST schema, Auth settings and SDK Storage reads",
+    "status": "passed",
+    "ms": 122
+  },
+  {
+    "source": "tests/e2e/accessibility.spec.ts",
+    "case": "accessible browse /",
+    "status": "passed",
+    "ms": 969
+  },
+  {
+    "source": "tests/e2e/accessibility.spec.ts",
+    "case": "accessible browse /shop",
+    "status": "passed",
+    "ms": 943
+  },
+  {
+    "source": "tests/e2e/accessibility.spec.ts",
+    "case": "accessible browse /collections",
+    "status": "passed",
+    "ms": 732
+  },
+  {
+    "source": "tests/e2e/admin.spec.ts",
+    "case": "demo editor can create, publish, archive and audit",
+    "status": "passed",
+    "ms": 2600
+  },
+  {
+    "source": "tests/e2e/admin.spec.ts",
+    "case": "role navigation and responsive admin deep links",
+    "status": "passed",
+    "ms": 2200
+  },
+  {
+    "source": "tests/e2e/admin.spec.ts",
+    "case": "media ordering, content preview, inventory and reset",
+    "status": "passed",
+    "ms": 2200
+  },
+  {
+    "source": "tests/e2e/admin.spec.ts",
+    "case": "invalid stored shape can be reset and fulfilment views omit financial actions",
+    "status": "passed",
+    "ms": 3000
+  },
+  {
+    "source": "tests/e2e/apps.spec.ts",
+    "case": "storefront renders fixture with API response",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/apps.spec.ts",
+    "case": "admin can reach API from a nested SPA route",
+    "status": "passed",
+    "ms": 2900
+  },
+  {
+    "source": "tests/e2e/commerce.spec.ts",
+    "case": "quick view, drawer editing and bag persistence",
+    "status": "passed",
+    "ms": 3400
+  },
+  {
+    "source": "tests/e2e/commerce.spec.ts",
+    "case": "guest validation, payment retries, confirmation and clear",
+    "status": "passed",
+    "ms": 4500
+  },
+  {
+    "source": "tests/e2e/commerce.spec.ts",
+    "case": "review persisted changes and confirm clear",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/commerce.spec.ts",
+    "case": "commerce reflows across seven widths",
+    "status": "passed",
+    "ms": 1300
+  },
+  {
+    "source": "tests/e2e/design-system.spec.ts",
+    "case": "responsive catalogue at 390",
+    "status": "passed",
+    "ms": 803
+  },
+  {
+    "source": "tests/e2e/design-system.spec.ts",
+    "case": "responsive catalogue at 768",
+    "status": "passed",
+    "ms": 499
+  },
+  {
+    "source": "tests/e2e/design-system.spec.ts",
+    "case": "responsive catalogue at 1440",
+    "status": "passed",
+    "ms": 609
+  },
+  {
+    "source": "tests/e2e/design-system.spec.ts",
+    "case": "keyboard drawer, reduced motion, and failed image recovery",
+    "status": "passed",
+    "ms": 573
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 320",
+    "status": "passed",
+    "ms": 902
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 375",
+    "status": "passed",
+    "ms": 848
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 390",
+    "status": "passed",
+    "ms": 882
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 768",
+    "status": "passed",
+    "ms": 581
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 1024",
+    "status": "passed",
+    "ms": 709
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 1440",
+    "status": "passed",
+    "ms": 621
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "homepage navigation and layout at 1920",
+    "status": "passed",
+    "ms": 633
+  },
+  {
+    "source": "tests/e2e/home.spec.ts",
+    "case": "quick view keyboard, pack pricing, fallback and reduced motion",
+    "status": "passed",
+    "ms": 712
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "Ivory Pistachio renders each confirmed price",
+    "status": "passed",
+    "ms": 952
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "Hazel Amour renders each confirmed price",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "Midnight Biscoff renders each confirmed price",
+    "status": "passed",
+    "ms": 847
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "The Rum Affair renders each confirmed price",
+    "status": "passed",
+    "ms": 839
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "share, merge, navigate and restore bag feedback",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "lightbox keyboard controls and missing image",
+    "status": "passed",
+    "ms": 1300
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "product breakpoints and reduced motion",
+    "status": "passed",
+    "ms": 557
+  },
+  {
+    "source": "tests/e2e/product.spec.ts",
+    "case": "gallery supports empty and ordered multiple-image records",
+    "status": "passed",
+    "ms": 694
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 320",
+    "status": "passed",
+    "ms": 1900
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 375",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 390",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 768",
+    "status": "passed",
+    "ms": 1600
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 1024",
+    "status": "passed",
+    "ms": 1000
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 1440",
+    "status": "passed",
+    "ms": 1100
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "browse layouts 1920",
+    "status": "passed",
+    "ms": 951
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "share filters, restore history, inspect exact pack and reset",
+    "status": "passed",
+    "ms": 1700
+  },
+  {
+    "source": "tests/e2e/shop.spec.ts",
+    "case": "unknown collection returns 404",
+    "status": "passed",
+    "ms": 79
+  },
+  {
+    "source": "tests/e2e/staff-auth.spec.ts",
+    "case": "staff deep link gates real login, TOTP and sign-out",
+    "status": "passed",
+    "ms": 2900
+  },
+  {
+    "source": "tests/e2e/live-admin-products.spec.ts",
+    "case": "edits the real catalogue through the admin and withdraws the product from storefront",
+    "status": "passed",
+    "ms": 9300
+  },
+  {
+    "source": "tests/e2e/live-admin-products.spec.ts",
+    "case": "paginates expanded records and reads the twenty confirmed variant prices",
+    "status": "passed",
+    "ms": 3200
+  },
+  {
+    "source": "tests/e2e/live-catalogue-sync.spec.ts",
+    "case": "reconciles committed changes across independent customer and staff contexts / expiry",
+    "status": "passed",
+    "ms": 30900
+  },
+  {
+    "source": "tests/e2e/live-catalogue.spec.ts",
+    "case": "SSR follows real catalogue edits, private visibility, and safe bag reconciliation",
+    "status": "passed",
+    "ms": 11400
+  },
+  {
+    "source": "tests/e2e/live-catalogue.spec.ts",
+    "case": "renders all twenty approved prices from isolated published packs",
+    "status": "passed",
+    "ms": 5800
+  },
+  {
+    "source": "tests/e2e/live-inventory.spec.ts",
+    "case": "protected inventory reflows and fulfiller cannot enter stock",
+    "status": "passed",
+    "ms": 1500
+  },
+  {
+    "source": "tests/e2e/live-lifecycle.spec.ts",
+    "case": "publishes only ready products, reconciles sales changes, and restores privately",
+    "status": "passed",
+    "ms": 10400
+  },
+  {
+    "source": "tests/e2e/live-merchandising.spec.ts",
+    "case": "manages classification, curated memberships and private collection covers",
+    "status": "passed",
+    "ms": 10600
+  },
+  {
+    "source": "tests/e2e/live-variants.spec.ts",
+    "case": "manages independently priced packs from admin through storefront withdrawal",
+    "status": "passed",
+    "ms": 5400
+  },
+  {
+    "source": "tests/e2e/live-catalogue-sync.spec.ts",
+    "case": "reconciles committed changes across independent customer and staff contexts / cancellation",
+    "status": "passed",
+    "ms": 29600
+  }
+]

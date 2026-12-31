@@ -1,0 +1,10 @@
+# Organize the catalogue
+
+1. Sign in to the admin and complete MFA. Open **Categories** for shop classification or **Collections** for a curated selection.
+2. Choose **Create category** or **Create collection**, enter a name, confirm its URL slug, and select **Save draft**. Descriptions can stay blank while you gather approved text. Lower display order values appear earlier. Published URLs keep their slugs when you rename a record.
+3. Open the record and find a product under **Product memberships**. Search by product name, select the products, and choose **Assign selected products**. In a product's editor, **Categories and collections** shows current relationships and lets you find and assign more. **Remove product** withdraws only the selected relationship.
+4. In a collection, edit a product's position and choose **Save position**. Set a collection's own display order to change where it appears in catalogue discovery. **Featured collection** makes a published collection eligible for the homepage feature. Use the existing product editor to manage the global featured-product flag.
+5. For a cover, select a JPEG, PNG, or WebP, then **Upload cover**. Enter a truthful description in **Cover alternative text**, save it, and choose **Approve cover**. The previous public cover stays in place until the replacement is approved. Keep original source files separately.
+6. Use **Informational collection** for an editorial page such as The Nut & Fruit Atelier. It has a description and optional cover, with no public product listing, prices or purchase controls.
+7. **Archive collection** and **Archive category** remove the record from public discovery and retain its relationships and history. A draft or archived record stays out of the storefront even when featured. Publishing a category or collection is a separate workflow.
+8. If a request reports a conflict, reload the record and check saved changes before retrying. An unavailable slug may already be used, reserved, or in an invalid format. Use lowercase words separated by hyphens.

@@ -1,0 +1,5 @@
+# Stock counting and reconciliation
+
+The admin form captures the recorded balance version when editing begins and previews the result. The backend locks the pool and verifies the expected version. An intervening edit makes the count stale. Staff must review the latest balance and recount before trying again. A changed count stores the recorded and counted balances, actor, required notes and a link to the corrective movement. A matching count stores evidence without a zero-delta movement or balance version change.
+
+Integrity reporting checks opening sequence, contiguous balance versions, movement deltas, result chains, correction references and current balance. It is read-only. A discrepancy blocks ordinary physical adjustments. An owner can explicitly flag the pool, which takes it out of public availability and sends the normal revision signal. Fixing technical drift requires authorized investigation and a separately reviewed recovery action. The ordinary count form never rewrites history or clears a flag.

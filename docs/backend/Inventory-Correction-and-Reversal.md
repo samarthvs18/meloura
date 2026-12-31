@@ -1,0 +1,3 @@
+# Corrective movements
+
+Owners can reverse an eligible source movement by selecting its history record and confirming a new command with an explanation. The original movement stays intact. The database validates pool identity and balance version, computes the opposite delta and enforces one reversal per source. Opening entries, zero deltas, reversals and count corrections cannot be reversed through this command. A reversal that would produce a negative balance fails. Partial reversals remain deferred. Owners must confirm the proposed physical outcome and keep damage, expiry and food disposition rules separate.

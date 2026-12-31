@@ -1,0 +1,28 @@
+{
+  "name": "@meloura/storefront",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "next typegen && tsc -p tsconfig.json",
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "preview": "opennextjs-cloudflare preview --port 8771",
+    "build:worker": "opennextjs-cloudflare build"
+  },
+  "dependencies": {
+    "react": "^19",
+    "react-dom": "^19",
+    "@meloura/design-tokens": "workspace:*",
+    "@meloura/api-client": "workspace:*",
+    "next": "^16",
+    "@meloura/contracts": "workspace:*",
+    "@meloura/database": "workspace:*"
+  },
+  "devDependencies": {
+    "@meloura/config": "workspace:*",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@opennextjs/cloudflare": "^1",
+    "wrangler": "^4"
+  }
+}

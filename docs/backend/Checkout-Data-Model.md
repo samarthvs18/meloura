@@ -1,0 +1,3 @@
+# Checkout data model
+
+`guest_checkouts` has one record per cart. It stores version, contact and address, quotes, selected quote, current reservation and commercial snapshot. The cart stores the guest scope hash. Quotation identity and expiry are stored with its current cart review fingerprint. An address edit clears the quotes in the same write. `guest_checkout_receipts` stores a digest and operation key without taking another copy of contact or address fields. M4.4 retains reservation and allocation history independently. The checkout has a provisional 24-hour access limit and scrubs contact and address on successful cancellation or eligible expiry.

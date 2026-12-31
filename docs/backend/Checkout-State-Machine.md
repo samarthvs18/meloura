@@ -1,0 +1,3 @@
+# Checkout state machine
+
+A ready cart can start a draft. Valid contact and address plus an eligible and unexpired quote permit explicit confirmation. A successful transaction enters reserved state. Cancellation releases an eligible hold and keeps the cart. Expiry uses the M4.4 transition after the server clock reaches its deadline. Committed, order-linked or flagged holds require reconciliation. Explicit start can reopen a terminal checkout after a one-minute cooldown, within the original 24-hour session and a cap of three holds per cart. Read operations do not extend the lease or create holds.

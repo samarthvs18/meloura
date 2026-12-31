@@ -1,0 +1,3 @@
+# Checkout pricing and validation
+
+Money is integer INR paise. The cart supplies current per-pack prices, subtotal and acknowledgement. Confirmation enforces current cart version, price acknowledgement, publication, eligibility, quoted method and stock under the transaction lock. M4.4 resolves independent prices again when writing the commercial snapshot. The checkout has no payable total because simulated delivery and open tax rules prevent a complete commercial total. Changing the cart version or address invalidates the review. Owners can recover original prices from the hold snapshot after subsequent catalogue edits.

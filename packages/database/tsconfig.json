@@ -1,0 +1,5 @@
+{
+  "extends": "@meloura/config/base.json",
+  "compilerOptions": {},
+  "include": ["src"]
+}

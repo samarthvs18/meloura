@@ -1,0 +1,5 @@
+# M5 payment integration readiness
+
+M4 provides a persistent order ID and opaque reference, immutable pack prices in integer INR paise, owned carts/checkout/orders, single active reservation association, durable order replay, explicit unpaid status, cancellation and expiry guards, and audit evidence. The simulated local order leaves payable amount unset and is ineligible for payment. Recovery and provider-specific verified event handling still need M5 design and approval.
+
+Proposed variables for M5 review are `PAYMENT_MODE`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET`. The account owner should create only test credentials after approval. Store secrets in the backend's secret store and expose only the approved public key identifier where required. Agree on payable amount, ownership, capture authority, webhook/event idempotency, order matching and late-payment reconciliation before exercise. [Razorpay Standard Checkout](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps) [Razorpay webhooks](https://razorpay.com/docs/webhooks)

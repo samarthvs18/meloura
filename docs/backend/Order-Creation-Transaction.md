@@ -1,0 +1,3 @@
+# Order creation transaction
+
+The service-only conversion takes the established inventory advisory lock, then checks the scoped cart, checkout version and valid address/contact, matching commercial reservation lines and selected live quote. The hold must retain at least 30 seconds locally. The transaction inserts the order, copies the lines, associates the existing hold, records status and audit evidence, scrubs duplicate checkout contact fields, and marks the checkout and cart converted. The original operation key and request digest support durable replay. The checkout uniqueness constraint handles separate simultaneous keys.

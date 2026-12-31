@@ -1,0 +1,7 @@
+# Repository transaction boundaries
+
+Each PostgREST request is a separate transaction. The only cross-call control here is a product version predicate plus increment in the same UPDATE. On conflict, return conflict and refetch rather than retrying an overwrite. The API must mask record existence where authorization requires it. Current single-row variant/image/collection edits do not provide cross-entity optimistic locking.
+
+Product creation with variants, coherent publication and withdrawal, complete image reorder/primary replacement and multi-row membership reorder need one transaction per business command. A staff authorizer must validate the action, then commit changes and audit together. Do not sequentially clear and restore primary images over HTTP. Existing single-row metadata edits rely on database integrity and do not implement publication workflow.
+
+Order/cart reconciliation must re-read authoritative prices, verify current variant and approved delivery/tax inputs, lock stock or capacity and persist snapshots and holds atomically. Owner still needs to confirm physical shared stock and production-capacity rules. Inventory changes need a locked balance update and movement row. Payment/refund reconciliation needs idempotency, payment/order locks and aggregate refund ceilings. Ship and webhook operations require durable outbox/inbox boundaries. Provider network calls stay outside SQL transactions. No functions or migrations were introduced in M2.3.

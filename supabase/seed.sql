@@ -1,0 +1,2 @@
+-- Reserved for automatic local reset reference data; currently empty.
+-- Run pnpm db:seed:catalogue for explicit confirmed business initialization.

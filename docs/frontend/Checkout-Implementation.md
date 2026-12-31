@@ -1,0 +1,3 @@
+# Checkout implementation
+
+The local checkout page loads contact, address, quote and reservation state from the server. Form errors identify affected fields and focus the first invalid input. The review shows line prices, merchandise subtotal, simulated charge and the outstanding payable amount. The countdown uses the difference between server timestamps and a monotonic local clock. It requests a real transition at zero, and changes are not announced every second. Each failed uncertain write can be retried in memory. The development demo route continues to use its existing simulated forms and mock confirmation.

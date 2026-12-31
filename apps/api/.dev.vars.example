@@ -1,0 +1,13 @@
+ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173
+APP_ENV=development
+SUPABASE_URL=http://127.0.0.1:54321
+SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SECRET_KEY=
+PAYMENT_MODE=mock
+SHIPPING_MODE=mock
+EMAIL_MODE=mock
+
+# Hosted staging uses Worker bindings instead of this local file.
+# STAGING_API_ORIGIN=
+# STAGING_ADMIN_ORIGIN=
+# STAGING_STAFF_EMAILS=

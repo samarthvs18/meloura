@@ -1,0 +1,5 @@
+# Local migration guide
+
+Start Docker and run pnpm db:start and pnpm env:local. Confirm the CLI target is local at 127.0.0.1:54322. Apply forward SQL in timestamp order with pnpm exec supabase migration up --local. Review pnpm exec supabase migration list --local and pnpm exec supabase db lint --local --schema public --fail-on error. Run pnpm test:db for transactional assertions, pnpm test:supabase for service checks, and pnpm db:types followed by pnpm typecheck.
+
+The migration sequence is identity/catalogue, commerce/inventory, then payments/shipping/content/operations. Seed remains empty. A scratch PostgreSQL database can replay the application SQL with the existing cluster roles and a minimal auth.users fixture. The live local Supabase database was migrated in place without reset. A complete from-scratch stack reset is reserved for explicitly disposable databases. Resolve issues with forward migrations and validate backups before any destructive operation. No staging or hosted migration is authorized here.

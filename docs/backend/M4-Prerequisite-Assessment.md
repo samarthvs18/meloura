@@ -1,0 +1,14 @@
+# M4 prerequisite assessment
+
+M3 supplies the published catalogue, independently priced packs, catalogue eligibility and a browser bag with verification. M4 requires approval and documented business decisions before design or implementation.
+
+| Decision                    | Client input required                                                                                                                              | Engineering acceptance to define after approval                                                                 |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Stock model                 | Identify prepacked SKUs, shared individual chocolates, made-to-order batches and any hybrid products. Confirm units, actual balances and capacity. | Lock the authoritative inventory pool, reconcile packs and quantities, and prevent overlapping allocations.     |
+| Operational adjustments     | Confirm who can count, correct, receive, spoil or transfer stock and which reasons are required.                                                   | Auditable inventory movements, safe corrections, immutable references and conflict handling.                    |
+| Reservations                | Confirm expiry, any extensions, preparation time and the release rules for failed or abandoned checkout.                                           | Atomic allocation, idempotency, expiration under concurrency, and observably safe retries.                      |
+| Cart and checkout           | Confirm guest and signed-in behavior, purchase limits, quote expiry and availability by channel.                                                   | Server-owned price and stock validation, price snapshots, transactional cart-to-order creation and idempotency. |
+| Orders and cancellation     | Confirm order states, fulfilment ownership, cancellation windows, refunds and restocking rules.                                                    | Preserve price snapshots and histories. Restore reserved or deducted stock exactly once where appropriate.      |
+| Future payment and delivery | Confirm reconciliation rules, pickup location, eligible delivery zones, dispatch requirements, packaging and exclusions.                           | Provider boundaries, actionable failures, auditable reconciliation and channel eligibility.                     |
+
+Before implementation, obtain the stock and fulfilment decisions and approval to start M4. Production readiness also depends on the [business information register](../business/Outstanding-Business-Information.md) and separate hosted verification.

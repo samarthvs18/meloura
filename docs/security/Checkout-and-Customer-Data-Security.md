@@ -1,0 +1,3 @@
+# Checkout and customer data security
+
+The preview accepts only local Worker and database bindings. The browser uses the M4.5 HttpOnly, Secure, SameSite cookie. POST checks exact Origin, rejects unknown request fields and limits input to 4 KiB. The Worker requires the guest proof and sends its scope digest to a service-only RPC. RLS and grants deny direct access to checkout tables. Customer data is absent from URL parameters, reservation events, browser persistence and public revision notifications. Cache headers are private no-store. The 24-hour access limit and cancellation scrubbing are local safeguards. Scheduled data deletion and access/erasure handling must be approved and verified before collecting real information.

@@ -1,0 +1,30 @@
+name: Workspace and local Supabase checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.34.10
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test
+      - run: pnpm db:start > /dev/null && pnpm db:reset && pnpm db:types
+      - run: git diff --exit-code -- packages/database/src/generated.ts
+      - run: pnpm exec supabase db lint --local --schema public --fail-on error
+      - run: pnpm db:seed:catalogue && pnpm test:catalogue:seed && pnpm test:db
+      - run: MELOURA_TEST_CONFIRMED_CATALOGUE=1 pnpm test:supabase
+      - run: pnpm env:local
+      - run: |
+          SUPABASE_SECRET_KEY=sb_secret_CI_SYNTHETIC_MARKER pnpm build
+          if rg -l -a 'CI_SYNTHETIC_MARKER' apps/admin/dist apps/storefront/.open-next/assets; then
+            exit 1
+          fi
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - if: always()
+        run: pnpm db:stop
