@@ -16,8 +16,10 @@ jobs:
       - run: pnpm db:start > /dev/null && pnpm db:reset && pnpm db:types
       - run: git diff --exit-code -- packages/database/src/generated.ts
       - run: pnpm exec supabase db lint --local --schema public --fail-on error
+      - run: node scripts/qa-upgrade.mjs
       - run: pnpm db:seed:catalogue && pnpm test:catalogue:seed && pnpm test:db
-      - run: MELOURA_TEST_CONFIRMED_CATALOGUE=1 pnpm test:supabase
+      - run: pnpm --filter @meloura/api build
+      - run: MELOURA_M412_HANDLER=1 MELOURA_TEST_CONFIRMED_CATALOGUE=1 MELOURA_M49_RESTORE=1 MELOURA_M412_RECOVERY=1 MELOURA_QA_LOCAL=1 pnpm qa:coverage --maxWorkers=1 --coverage.reportsDirectory=coverage/v8
       - run: pnpm env:local
       - run: |
           SUPABASE_SECRET_KEY=sb_secret_CI_SYNTHETIC_MARKER pnpm build
@@ -25,6 +27,46 @@ jobs:
             exit 1
           fi
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
+      - run: MELOURA_BROWSER_COVERAGE=1 pnpm test:e2e --workers=1
+      - name: Local commerce and scheduled expiry
+        env:
+          MELOURA_BROWSER_COVERAGE: '1'
+          MELOURA_E2E_LIVE_ADMIN: '1'
+          MELOURA_E2E_LIVE: '1'
+          MELOURA_M42_SHARED_STOCK: '1'
+          MELOURA_M47_ORDERS: '1'
+        run: |
+          pnpm qa:expiry-worker > "$RUNNER_TEMP/expiry.log" 2>&1 &
+          worker=$!
+          trap 'kill "$worker" 2>/dev/null || true' EXIT
+          curl --silent --fail --retry 15 --retry-connrefused --retry-delay 2 http://127.0.0.1:8789/v1/health >/dev/null
+          MELOURA_M48_EXPIRY=1 pnpm test:e2e tests/e2e/live-*.spec.ts tests/e2e/staff-auth.spec.ts --workers=1
+          MELOURA_M49_ACCEPTANCE=1 pnpm test:e2e tests/e2e/live-catalogue-sync.spec.ts --workers=1
+      - run: node scripts/qa-runtime-report.cjs > coverage/browser.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage-summaries
+          path: |
+            coverage/v8/coverage-summary.json
+            coverage/browser.tsv
+          if-no-files-found: error
+      - name: Protected staging bundle verification with synthetic bindings
+        env:
+          NEXT_PUBLIC_STAGING_MODE: read-only
+          VITE_STAGING_MODE: read-only
+          VITE_APP_URL: https://admin.example.test
+          VITE_API_BASE_URL: https://admin.example.test
+          NEXT_PUBLIC_API_BASE_URL: https://shop.example.test
+          STOREFRONT_ORIGIN: https://shop.example.test
+          VITE_SUPABASE_URL: https://emnutbzxelwmbqpbyfep.supabase.co
+          NEXT_PUBLIC_SUPABASE_URL: https://emnutbzxelwmbqpbyfep.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_fixture
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_fixture
+        run: |
+          pnpm build
+          for surface in api admin storefront; do
+            (cd "apps/$surface" && ../api/node_modules/.bin/wrangler deploy --dry-run --config wrangler.staging.json --outdir "$RUNNER_TEMP/bundles/$surface")
+          done
+          node scripts/qa-staging.mjs "$RUNNER_TEMP/bundles"
       - if: always()
         run: pnpm db:stop

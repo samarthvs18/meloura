@@ -1,0 +1,23 @@
+{
+  "name": "meloura-staging-admin",
+  "main": "staging.ts",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "APP_ENV": "staging",
+    "STAGING_CAPABILITY": "read-only"
+  },
+  "services": [
+    {
+      "binding": "API",
+      "service": "meloura-staging-api"
+    }
+  ],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "dist",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  }
+}

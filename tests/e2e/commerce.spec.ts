@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './coverage-fixture';
 const root = 'http://localhost:3000';
 const refs = [
   { variantId: 'ivory-pistachio-6', quantity: 1 },

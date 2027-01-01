@@ -1,0 +1,18 @@
+{
+  "name": "meloura-staging-api",
+  "main": "src/staging.ts",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "APP_ENV": "staging",
+    "STAGING_CAPABILITY": "read-only",
+    "PAYMENT_MODE": "mock",
+    "SHIPPING_MODE": "mock",
+    "EMAIL_MODE": "mock",
+    "SUPABASE_URL": "https://emnutbzxelwmbqpbyfep.supabase.co"
+  },
+  "triggers": {
+    "crons": []
+  }
+}

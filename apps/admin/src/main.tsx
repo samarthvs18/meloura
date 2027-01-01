@@ -1,13 +1,9 @@
-import { LiveOrders } from './live-orders';
-import { InventoryCatalogue } from './inventory-catalogue';
 import {
   reviewCatalogue,
   useAdminCatalogueSync,
   useCatalogueObserver,
 } from './catalogue-sync';
-import { Merchandising } from './merchandising';
-import { LiveProducts, ProductCounts } from './products';
-import { StorageMedia } from './storage-media';
+import { lazy, Suspense } from 'react';
 import { AuthGate, SignOut, StaffDirectory } from './auth';
 import { createRoot } from 'react-dom/client';
 import { useEffect, useState } from 'react';
@@ -42,6 +38,26 @@ import {
   Table,
 } from './components/operations';
 import './theme.css';
+const LiveOrders = lazy(() =>
+  import('./live-orders').then((m) => ({ default: m.LiveOrders })),
+);
+const InventoryCatalogue = lazy(() =>
+  import('./inventory-catalogue').then((m) => ({
+    default: m.InventoryCatalogue,
+  })),
+);
+const Merchandising = lazy(() =>
+  import('./merchandising').then((m) => ({ default: m.Merchandising })),
+);
+const LiveProducts = lazy(() =>
+  import('./products').then((m) => ({ default: m.LiveProducts })),
+);
+const ProductCounts = lazy(() =>
+  import('./products').then((m) => ({ default: m.ProductCounts })),
+);
+const StorageMedia = lazy(() =>
+  import('./storage-media').then((m) => ({ default: m.StorageMedia })),
+);
 const nav = [
   ['/', 'Overview'],
   ['/products', 'Products'],
@@ -626,7 +642,9 @@ function App({
               </button>
             </p>
           )}
-          {body}
+          <Suspense fallback={<p role="status">Loading workspace…</p>}>
+            {body}
+          </Suspense>
           <p role="status" aria-live="polite">
             {toast}
           </p>

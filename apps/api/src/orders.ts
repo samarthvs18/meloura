@@ -32,13 +32,15 @@ adminOrderRoutes.onError((error, c) => {
   const code = error instanceof RepositoryError ? error.code : 'internal';
   return c.json(
     { error: { code: code.toUpperCase(), requestId: c.get('requestId') } },
-    code === 'invalid_input'
-      ? 400
-      : code === 'not_found'
-        ? 404
-        : code === 'conflict'
-          ? 409
-          : 503,
+    code === 'forbidden'
+      ? 403
+      : code === 'invalid_input'
+        ? 400
+        : code === 'not_found'
+          ? 404
+          : code === 'conflict'
+            ? 409
+            : 503,
   );
 });
 adminOrderRoutes.get('/', requireStaff('order.read'), async (c) => {

@@ -29,10 +29,24 @@ export const sampleCatalogue = cache(
   () => import('@meloura/contracts/development-catalogue'),
 );
 
+export async function catalogueTransport(
+  url: RequestInfo | URL,
+  init?: RequestInit,
+) {
+  if (process.env.NEXT_PUBLIC_STAGING_MODE === 'read-only') {
+    const { getCloudflareContext } = await import('@opennextjs/cloudflare');
+    const { API } = getCloudflareContext().env as unknown as {
+      API: { fetch(request: Request): Promise<Response> };
+    };
+    return API.fetch(new Request(url, init));
+  }
+  return fetch(url, { ...init, cache: 'no-store' });
+}
+
 export function liveCatalogue() {
   return catalogueClient(
     apiClient(catalogueOrigin(), {
-      transport: (url, init) => fetch(url, { ...init, cache: 'no-store' }),
+      transport: catalogueTransport,
     }),
   ).public;
 }

@@ -4,5 +4,8 @@
   "type": "module",
   "exports": {
     "./base.json": "./base.json"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
   }
 }

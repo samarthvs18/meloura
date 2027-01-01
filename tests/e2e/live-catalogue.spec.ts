@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage-fixture';
 import {
   elevate,
   syntheticStaff,
@@ -317,6 +317,18 @@ test('renders all twenty approved prices from isolated published packs', async (
   test.setTimeout(90000);
   const staff = await syntheticStaff('manager');
   const products: string[] = [];
+  page.on('response', (response) => {
+    if (
+      response.status() >= 400 &&
+      response.request().resourceType() === 'document'
+    )
+      process.stdout.write(
+        'Price fixture navigation returned ' + response.status() + '\n',
+      );
+  });
+  page.on('pageerror', (event) =>
+    process.stdout.write('Price fixture page error ' + event.name + '\n'),
+  );
   const tag = 'm32-prices-' + crypto.randomUUID().slice(0, 8);
   const approved = [
     ['Ivory Pistachio', [2500, 4900, 9500, 15900, 21500]],

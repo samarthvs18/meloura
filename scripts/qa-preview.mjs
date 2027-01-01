@@ -6,7 +6,7 @@ for (const path of ['/api/cart', '/api/checkout', '/api/order']) {
   const policy = response.headers.get('cache-control');
   expect(policy).toContain('private');
   expect(policy).toContain('no-store');
-  await response.body?.cancel();
+  expect((await response.arrayBuffer()).byteLength).toBeGreaterThan(0);
 }
 for (const engine of [chromium, firefox, webkit]) {
   const browser = await engine.launch();

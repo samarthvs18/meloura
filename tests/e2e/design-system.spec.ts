@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './coverage-fixture';
 const url = 'http://localhost:3000/design-system';
 for (const width of [390, 768, 1440]) {
   test('responsive catalogue at ' + width, async ({ page }) => {

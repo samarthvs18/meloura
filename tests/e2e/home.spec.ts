@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './coverage-fixture';
 for (const width of [320, 375, 390, 768, 1024, 1440, 1920]) {
   test('homepage navigation and layout at ' + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

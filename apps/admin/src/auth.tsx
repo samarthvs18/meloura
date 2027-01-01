@@ -429,7 +429,9 @@ export function AuthGate({
     return (
       <Shell title="Access unavailable">
         <p role="alert">
-          An active staff membership is required. Try again or contact an owner.
+          {state === 'error'
+            ? 'We could not verify your session. Retry when the service is available.'
+            : 'An active staff membership is required. Try again or contact an owner.'}
         </p>
         <button onClick={() => refresh.current()}>Retry</button>
         <SignOut />

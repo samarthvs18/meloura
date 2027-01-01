@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './coverage-fixture';
 const base = 'http://localhost:3000';
 const routes = [
   '/shop',

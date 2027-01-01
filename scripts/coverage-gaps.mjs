@@ -3,8 +3,22 @@ import { relative } from 'node:path';
 import process from 'node:process';
 
 const read = (path) => readFileSync(path, 'utf8');
-const metrics = JSON.parse(read('coverage/coverage-summary.json'));
-const details = JSON.parse(read('coverage/coverage-final.json'));
+const staging = process.argv.includes('--m413');
+const current = staging || process.argv.includes('--m412');
+const metrics = JSON.parse(
+  read(
+    current
+      ? 'coverage/v8/coverage-summary.json'
+      : 'coverage/coverage-summary.json',
+  ),
+);
+const details = JSON.parse(
+  read(
+    current
+      ? 'coverage/v8/coverage-final.json'
+      : 'coverage/coverage-final.json',
+  ),
+);
 const groups = new Map();
 const keys = ['statements', 'branches', 'functions', 'lines'];
 const gaps = [
@@ -98,7 +112,11 @@ const rows = [...groups]
       ),
     ].join('\t'),
   );
-const dir = 'docs/qa/m4.11/';
+const dir = staging
+  ? 'docs/qa/m4.13/'
+  : current
+    ? 'docs/qa/m4.12/'
+    : 'docs/qa/m4.11/';
 writeFileSync(
   dir + 'coverage.tsv',
   ['scope\tstatements\tbranches\tfunctions\tlines', ...rows].join('\n') + '\n',

@@ -3,13 +3,16 @@ import {
   catalogueRevisionTag,
   revisionTag,
 } from '@meloura/contracts';
-import { catalogueOrigin } from '../../../lib/catalogue-server';
+import {
+  catalogueOrigin,
+  catalogueTransport,
+} from '../../../lib/catalogue-server';
 
 export async function GET(request: Request) {
   const headers = new Headers({ 'Cache-Control': 'no-store' });
   const tag = request.headers.get('If-None-Match');
   try {
-    const upstream = await fetch(
+    const upstream = await catalogueTransport(
       new URL('/v1/catalogue/revision', catalogueOrigin()),
       {
         cache: 'no-store',

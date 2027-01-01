@@ -189,6 +189,34 @@ it('stores validated images privately and manages published product galleries', 
     expect(stored.includes(Buffer.from('Synthetic fixture'))).toBe(false);
     const anonymous = requestClient(owner.env).storage.from('meloura-media');
     expect((await anonymous.download(objects[0])).error).toBeTruthy();
+    const restored = objects[0].replace(firstAsset, crypto.randomUUID());
+    expect(restored).not.toBe(objects[0]);
+    const began = performance.now();
+    expect(
+      (
+        await bucket.upload(restored, stored, {
+          contentType: encrypted.data!.type,
+          upsert: false,
+        })
+      ).error,
+    ).toBeNull();
+    try {
+      const copy = await bucket.download(restored);
+      expect(copy.data?.type).toBe(encrypted.data!.type);
+      expect(Buffer.from(await copy.data!.arrayBuffer()).equals(stored)).toBe(
+        true,
+      );
+      expect((await anonymous.download(restored)).error).toBeTruthy();
+      process.stdout.write(
+        'Private restore ' +
+          stored.length +
+          ' bytes ' +
+          Math.round(performance.now() - began) +
+          ' ms\n',
+      );
+    } finally {
+      expect((await bucket.remove([restored])).error).toBeNull();
+    }
     expect(
       (
         await anonymous.upload(objects[0], fixture, {

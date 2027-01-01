@@ -1,3 +1,4 @@
+import { attachCoverage } from './coverage-fixture';
 import { expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -35,8 +36,16 @@ test('reconciles committed changes across independent customer and staff context
       : localTls
         ? 'https://localhost:3000'
         : 'http://localhost:3000';
-  const newGuest = (options?: Parameters<typeof browser.newContext>[0]) =>
-    browser.newContext({ ignoreHTTPSErrors: localTls, ...options });
+  const newGuest = async (
+    options?: Parameters<typeof browser.newContext>[0],
+  ) => {
+    const guest = await browser.newContext({
+      ignoreHTTPSErrors: localTls,
+      ...options,
+    });
+    await attachCoverage(guest);
+    return guest;
+  };
   const shopper = await newGuest();
   const customer = await shopper.newPage();
   const collectionIds: string[] = [];

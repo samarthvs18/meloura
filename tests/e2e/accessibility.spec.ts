@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './coverage-fixture';
 import { AxeBuilder } from '@axe-core/playwright';
 for (const [path, width] of [
   ['/', 390],

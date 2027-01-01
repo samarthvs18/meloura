@@ -6,6 +6,9 @@ export default defineConfig({
         'apps/*/src/**/*.{ts,tsx}',
         'packages/*/src/**/*.{ts,tsx}',
         'packages/config/public-env.ts',
+        'packages/config/staging.ts',
+        'apps/admin/staging.ts',
+        'apps/storefront/staging.mjs',
       ],
     },
     include: [

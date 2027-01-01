@@ -35,7 +35,7 @@
     "qa:coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
     "qa:a11y": "playwright test tests/e2e/accessibility.spec.ts --workers=1",
     "qa:local": "pnpm qa:quick && pnpm db:types:check && pnpm test:db && pnpm test:supabase --maxWorkers=1 && pnpm test:e2e --workers=1 && pnpm build",
-    "qa:expiry-worker": "pnpm --filter @meloura/api exec wrangler dev --ip 127.0.0.1 --port 8789 --inspector-port 9239 --test-scheduled --var RESERVATION_PROCESSOR_MODE:local"
+    "qa:expiry-worker": "pnpm --filter @meloura/api exec wrangler dev --ip 127.0.0.1 --port 8789 --inspector-port 9239 --test-scheduled --persist-to .wrangler/expiry-qa --var RESERVATION_PROCESSOR_MODE:local"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -44,6 +44,8 @@
     "@types/node": "^24",
     "@vitest/coverage-v8": "4.1.12",
     "eslint": "^10.17.0",
+    "istanbul-lib-coverage": "^3.2.2",
+    "istanbul-lib-instrument": "^6.0.3",
     "prettier": "^3",
     "supabase": "^3.8.0",
     "typescript": "~5.9.3",

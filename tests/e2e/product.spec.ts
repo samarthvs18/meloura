@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './coverage-fixture';
 const base = 'http://localhost:3000/products/';
 for (const [slug, name, prices] of [
   ['ivory-pistachio', 'Ivory Pistachio', [25, 49, 95, 159, 215]],

@@ -31,7 +31,24 @@ staffRoutes.get('/session', async (c) => {
   if (!token || token.length > 8192)
     return c.json({ error: 'Unauthorized' }, 401);
   const publicDb = requestClient(c.env);
+  const started = Date.now();
+  const requestId = crypto.randomUUID();
+  c.header('X-Request-Id', requestId);
   const verified = await publicDb.auth.getUser(token);
+  if (verified.error && ![400, 401, 403].includes(verified.error.status ?? 0)) {
+    globalThis.console.warn(
+      JSON.stringify({
+        event: 'staff_verification_unavailable',
+        requestId,
+        status: verified.error.status ?? 0,
+        elapsedMs: Date.now() - started,
+      }),
+    );
+    return c.json(
+      { error: 'Staff authentication temporarily unavailable' },
+      503,
+    );
+  }
   if (verified.error || !verified.data.user)
     return c.json({ error: 'Unauthorized' }, 401);
   const user = verified.data.user;

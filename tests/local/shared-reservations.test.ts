@@ -253,7 +253,11 @@ it('allocates shared stock atomically across real database sessions and preserve
       if (pieces === 6) guestCartIds.push(checkoutBag.id);
     }
     const twenty = checkoutBag!;
-    expect(twenty).toMatchObject({ packCount: 3, pieceCount: 20, ready: true });
+    expect(twenty).toMatchObject({
+      packCount: 3,
+      pieceCount: 20,
+      ready: true,
+    });
     const single = checkoutProduct.variants.find(
       (variant) => variant.piece_count === 1,
     )!;
@@ -493,7 +497,10 @@ it('allocates shared stock atomically across real database sessions and preserve
     await updateCheckout({ action: 'contact', contact: savedContact });
     await updateCheckout({ action: 'address', address: savedAddress });
     await updateCheckout({ action: 'quotes' });
-    await updateCheckout({ action: 'select', quoteId: checkout.quotes[0].id });
+    await updateCheckout({
+      action: 'select',
+      quoteId: checkout.quotes[0].id,
+    });
     await updateCheckout({ action: 'confirm', acknowledgeSimulation: true });
     sql(
       "update public.stock_reservations set created_at=clock_timestamp()-interval '3 minutes', expires_at=clock_timestamp()-interval '1 minute' where id=:'target';",
@@ -532,6 +539,13 @@ it('allocates shared stock atomically across real database sessions and preserve
           or not exists(select 1 from public.stock_reservations where id=target and status='active')
           or exists(select 1 from public.stock_reservation_events where reservation_id=target and operation='expire')
         then raise exception 'Synthetic batch failure left inconsistent state'; end if;
+        for n in 2..3 loop
+          update public.reservation_processor_issues set retry_at=now() where reservation_id=target;
+          result:=public.process_reservation_expiry(gen_random_uuid(),1);
+        end loop;
+        if not exists(select from public.reservation_processor_issues where reservation_id=target and attempts=3 and state='review')
+          or not exists(select from public.stock_reservations where id=target and reconciliation_required and status='active')
+        then raise exception 'Retry exhaustion must retain stock for review'; end if;
       end;
       $test$;
       rollback;`,
@@ -653,6 +667,17 @@ it('allocates shared stock atomically across real database sessions and preserve
       { action: 'select' },
       { action: 'confirm', acknowledgeSimulation: true },
     ]) {
+      if (
+        payload.action === 'confirm' &&
+        process.env.MELOURA_M412_RECOVERY === '1'
+      )
+        process.stdout.write(
+          execFileSync(
+            process.execPath,
+            ['scripts/qa-recovery.mjs', priced.id, staff.id, 'draft'],
+            { encoding: 'utf8' },
+          ),
+        );
       const selection =
         payload.action === 'select' ? { quoteId: priced.quotes[0].id } : {};
       const response = await checkoutRequest(
@@ -777,6 +802,14 @@ it('allocates shared stock atomically across real database sessions and preserve
       id: priced.reservation!.id,
       status: 'active',
     });
+    if (process.env.MELOURA_M412_RECOVERY === '1')
+      process.stdout.write(
+        execFileSync(
+          process.execPath,
+          ['scripts/qa-recovery.mjs', order.id, staff.id],
+          { encoding: 'utf8' },
+        ),
+      );
     if (process.env.MELOURA_M49_RESTORE === '1') {
       const allocations = await db
         .from('stock_reservation_allocations')
@@ -1421,4 +1454,4 @@ it('allocates shared stock atomically across real database sessions and preserve
       );
     await staff.cleanup();
   }
-}, 45000);
+}, 120000);
