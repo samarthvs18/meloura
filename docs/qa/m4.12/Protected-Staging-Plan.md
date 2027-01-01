@@ -1,0 +1,38 @@
+# Protected staging proposal only
+
+No hosted writes or deployment. Retain every loopback and environment guard. The [prior preflight](../m4.11/Staging-acceptance.md) established seven hosted versions for Ireland project emnutbzxelwmbqpbyfep, owner-designated staging despite its production label. Reconfirm identity and migration history before use. The delta is **17 previous files plus one new staff recheck**, subject to a fresh read-only comparison.
+
+## Ordered migration review
+
+All names refer to supabase/migrations. The local CLI rebuilt all 25 migrations in a shadow database. Public schema diff was empty. That comparison cannot detect hosted drift.
+
+| Date and ordinal | Change and precondition                                                                                                                                                                                         |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 20261227 01      | Catalogue commands depend on staff and product records. Review SECURITY DEFINER grants and membership removal paths.                                                                                            |
+| 02               | Variant pricing depends on catalogue writes. Check existing SKUs, unique pack combinations and integer paise.                                                                                                   |
+| 03               | Media editor depends on private assets. Verify parent relations and object path consistency.                                                                                                                    |
+| 04               | Merchandising replaces membership behavior. Check category and collection aliases and sort positions.                                                                                                           |
+| 05               | Collection covers introduce restricted foreign keys and partial unique indexes. Check Storage ownership and publish visibility.                                                                                 |
+| 06               | Batch commands depend on prior membership rules. Test rollback and expected versions.                                                                                                                           |
+| 07               | Lifecycle and readiness redefine visibility. Compare published product eligibility before opening routes.                                                                                                       |
+| 08               | Revision triggers add work to writes. Verify initial counters, grants and invalidation.                                                                                                                         |
+| 20261228 01      | Loose-piece pools and movements depend on products. Never derive counts from pack availability.                                                                                                                 |
+| 02               | Exclusivity protects the shared stock model. Stop for existing variant stock or capacity conflicts.                                                                                                             |
+| 20261229 01      | Operational ledger and count commands depend on pools. Verify reconciliation and staff grants.                                                                                                                  |
+| 02               | Summary readers depend on ledger definitions. Check permission and aggregate consistency.                                                                                                                       |
+| 03               | Shared reservation lines and allocations relax legacy required fields and replace the movement type constraint. Validate existing rows and held totals before and after.                                        |
+| 04               | Guest cart ownership and receipts depend on available stock. Check guest hash uniqueness, privacy and expiry.                                                                                                   |
+| 05               | Checkout snapshots depend on cart versions and reservation functions. Verify addresses are kept private.                                                                                                        |
+| 06               | Guest orders replace a dynamically located totals check and checkout status check, relaxing commercial line nullability. Confirm exactly one matching check and validate legacy totals and status values first. |
+| 20261230 01      | Expiry depends on checkout, cancellation and reservation transitions. Review grants and backlog before any scheduler.                                                                                           |
+| 20261231 01      | Replaces cancellation with a membership lock. Confirm existing execution grants, null-actor paths and lock order.                                                                                               |
+
+No blanket table reset or migration-time catalogue purge identified. Constraint replacement, function replacement, DDL locks and nullable contracts require backup and a quiet window. Review hosted grants, policies, triggers, indexes, function bodies and existing records against a seven-version reference. Stop on drift. Restore a protected backup including objects to a separate target first. Obtain explicit database approval for the reviewed list. Apply in order with checks at each date boundary. Never reseed live counts. Prefer reviewed forward repair to destructive reversal.
+
+## Gates before deployment
+
+1. Obtain exact protected HTTPS storefront, admin and API origins, tester identities, callback URLs, migration window, retention period and recovery owner. Check capacity and costs. Require separate approval before any billable change.
+2. Under a separate code review, introduce a default-off synthetic commerce switch requiring APP_ENV=staging, the exact database identity, matching service identity and an active fixture run. Reject any partial configuration. Production must reject all simulation flags. No bypass of existing local checks in this milestone.
+3. Protect every origin including direct preview and Worker addresses with Access. Validate identity at the API. Restrict CORS and guest POST origin to approved exact values and grant server traffic only through scoped service identity. Keep admin allowlist, verified MFA and permission checks. Keep secrets in backend bindings. Require mock payment, shipping and email with outbound delivery disabled.
+4. Authorize staging deployments separately in API, storefront, admin order. Prove denied direct access and wrong-origin requests first. Scope all simulated catalogue, stock, guest and order rows to an isolated run. Testers cannot reference business stock. Use a separate disposable target if isolation cannot be proven.
+5. Authorize a staging-only bounded processor separately. Select only that run's holds. Prove two unattended cycles and review handling. Track oldest hold, retries, quota, latency and errors. On mismatch disable the trigger and commerce switch, preserve evidence, reconcile allocations and restore compatible code. Remove only registered synthetic rows and objects, compare baseline totals and preserve required audit records. No production activation follows automatically.

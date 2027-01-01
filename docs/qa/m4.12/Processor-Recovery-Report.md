@@ -1,0 +1,12 @@
+# Reservation processor recovery
+
+PASS locally for a single eligible order, concurrent runs and retry exhaustion. The SQL function takes a transaction advisory lock and locks eligible rows. There is no persistent claim lease to reset.
+
+- In a restored clone, a trigger on the first reservation update kills the executing PostgreSQL backend. An initial test trigger lacked sufficient effective privilege and failed the harness. The disposable trigger now runs with its creator's privileges and an explicit search path. The hold stays active, 18 pieces stay held and the next expiry invocation reports one release.
+- A separate draft clone runs the compiled scheduled export in disposable Node children. A local adapter maps only the exact expiry RPC to psql with a batch size of one. SIGKILL before dispatch leaves no run. During processing the parent observes the synthetic trigger sleeping in the claimed transaction and kills the caller. The database can finish independently. A third child dies after the database returns and before the handler gets its response. Restart completes. Three persisted runs total one release, one expiry event, an expired order and zero held. The post-commit child sees the already processed queue.
+- In the main local fixture, duplicate and competing run IDs contend with order creation. A forced checkout failure rolls back the release. Three attempts, advancing the synthetic retry deadline, end in review with the active hold protected. An orphan also goes to review. Tests keep the original single-failure recovery assertion.
+- The separate Wrangler scheduled URL exercises the real handler and local Supabase. The child harness does not simulate Cloudflare termination or a lost hosted Cron invocation. A separate Wrangler state path prevents a simultaneous API startup colliding on local SQLite recovery.
+
+PASS for a bounded mixed backlog. In a rollback-only block, the restored order and four additional two-piece orphan holds were expired in batches of two. Four invocations examined 2, 2, 1 and 0 rows. Only the commercial order expired and its checkout followed. Four review issues protected exactly eight pieces. A focused rerun with the scheduled handler and disposable databases passed in 18.06 s.
+
+NOT TESTED at hosted scale. Large mixed batches, sustained backlog drain and managed database failover require additional evidence. Monitor overdue count, oldest hold, retry and review state before increasing batch size. No hosted schedules enabled.

@@ -1,0 +1,18 @@
+# Environments and capability boundaries
+
+| Target                 | Database                                             | Browser and API boundary                                                                             | Commerce and processing                                                                       |
+| ---------------------- | ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Local development      | Loopback Supabase                                    | Local ports 3000, 5173, 8787                                                                         | Simulated commerce with real local transactions. Processor requires explicit local mode       |
+| Automated test         | Local isolated fixtures and disposable Docker clones | Synthetic staff and signed test identities. No hosted key                                            | Mock quotes, unpaid orders, manual scheduled invocation on 8789                               |
+| Existing staging-local | Ireland, separate local ports 5174 and 8788          | Prior owner verification workflow only                                                               | No guest commerce or scheduling. Do not use it as a public deployment                         |
+| Protected staging      | Exact Ireland project                                | Dedicated staging entries, two Access applications, private service binding and existing staff MFA   | Read-only GET and HEAD. No privileged writes, carts, synthetic operation or scheduled handler |
+| Future production      | Separate unapproved target                           | Staging entry rejects production. Existing production validation rejects Ireland and local overrides | Outside milestone. No commercial activation                                                   |
+
+## Free-first constraints
+
+Checked official provider references during M4.13. Limits must be rechecked on the actual account before launch.
+
+- [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) list 100,000 requests daily, 10 ms CPU per request or scheduled invocation on Free, 128 MB memory, five Cron triggers per account, 20,000 static files per Worker version and 25 MiB per asset. SSR, JWT verification and running the Worker before assets consume budget. Measure CPU, bundle size, subrequests and cold starts. Wall-clock preview latency is not CPU time.
+- [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) list 500 free builds monthly. Staging admin instead uses Workers Static Assets to enforce the same first-hop identity check before HTML, SPA fallback and assets. It remains independently deployable. [Access free plan](https://www.cloudflare.com/plans/zero-trust-services/) is intended for teams under 50. Confirm account, domain and seat eligibility. No paid fallback.
+- [Supabase pricing](https://supabase.com/pricing) lists two active Free projects, 500 MB database, 1 GB storage, 5 GB egress and 5 GB cached egress. Inactivity can pause projects after a week. The observed database size is not proof of remaining quota. Confirm organizational usage, plan and backup entitlement.
+- [Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) covers standard public repository runners. Private repositories have plan-specific allowances. Check minutes and artifact storage before changing visibility. No cost guarantee.
